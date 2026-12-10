@@ -33,7 +33,8 @@ if (length(missing_pkgs) > 0) {
 library(data.table)
 library(ggplot2)
 
-FIG6_DIR <- "E:/OneDrive/01.Academic/Papers/In Writing/C&AIA/Manuscript/8nd Nauture Communications/Figure 6"
+FIG6_DIR <- Sys.getenv("SPIRE_ANALYSIS_DIR", unset = "")
+if (!nzchar(FIG6_DIR)) stop("Set SPIRE_ANALYSIS_DIR to a writable analysis directory")
 STEP3_DIR <- file.path(FIG6_DIR, "RA-Scores", "03_step3_correlation_matrices")
 STEP4_DIR <- file.path(FIG6_DIR, "RA-Scores", "04_step4_permutation_tests")
 OUT_DIR <- file.path(FIG6_DIR, "RA-Scores", "05_step5_figures")
@@ -153,13 +154,7 @@ matched_sig <- matched_sig[
     human_cell_type == mouse_cell_type
 ]
 
-if ("p_value_two_sided" %in% names(matched_sig)) {
-  matched_sig[, q_value_BH_target_matched_within_model := stats::p.adjust(p_value_two_sided, method = "BH"),
-    by = mouse_model
-  ]
-} else {
-  matched_sig[, q_value_BH_target_matched_within_model := q_value_BH_within_model]
-}
+matched_sig[, q_value_BH_target_matched_within_model := q_value_BH_within_model]
 
 complete_matched_grid <- CJ(
   mouse_model = model_order,

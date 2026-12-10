@@ -1,0 +1,4 @@
+file,columns,interpretation
+zscore_model_profiles_wide.csv,model_id|cell_type|HALLMARK_EXAMPLE_01...HALLMARK_EXAMPLE_50,Synthetic within-model pathway z scores
+all_hsRA_vs_mouse_spearman_long.csv,human_cell_type|mouse_model|mouse_cell_type|spearman_rho,Synthetic cross-model pathway rank correlations
+pairwise_pathway_permutation_results.csv,human_cell_type|mouse_model|mouse_cell_type|p_value_two_sided|q_value_BH_within_model,Synthetic empirical values for software test only

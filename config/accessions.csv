@@ -1,0 +1,11 @@
+context,model_or_role,source_label,public_accession,access_note
+RA,human FLS,GSE109449_FLS,GSE109449,Public GEO accession
+RA,human infiltrating,GAS003842_infiltrating,,Frozen source label; HRA003842 correspondence unresolved; controlled access
+RA,STIA FLS,GSE129087_FLS,GSE129087,Public GEO accession
+RA,STIA infiltrating,GSE254560_infiltrating,GSE254560,Public GEO accession
+RA,GIA,GSE184609,GSE184609,Public GEO accession; frozen GPI alias maps to GIA
+RA,CIA,GSE192504,GSE192504,Public GEO accession
+RA,C&AIA,C&AIA,,Author-generated data; access through manuscript data statement
+IBD,human IBD,GSE134809,GSE134809,Public GEO accession
+IBD,DSS and IL10 models,GSE193342,GSE193342,Public GEO accession
+IBD,TNFDARE,GSE255350,GSE255350,Public GEO accession

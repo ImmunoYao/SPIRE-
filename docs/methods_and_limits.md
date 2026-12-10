@@ -1,0 +1,7 @@
+# Methods and interpretation limits
+
+The baseline uses disease-state profiles. Each Hallmark pathway is standardized across **all available annotated cell types** within each model. This background can differ by model. R1 explicitly evaluates alternative backgrounds: O is original; A uses the available five benchmark cell types; B uses the common four cell types (macrophage, DC, T cell, FLS). R1's aggregate ordering changes with background and should not be presented as a universal model ranking.
+
+Pairwise permutation tests assess pathway-vector alignment, not biological sample variation. The global statistic is mean matched minus mean mismatched Spearman rho under mouse cell-label permutations. Plus-one empirical P values and within-model all-finite-pair BH are specified in `config/parameters.yml`. R2 is descriptive and uses four candidate cell types, so it does not establish disease specificity. R3 shows observed mouse sample dispersion against a fixed human reference; several source-compartment strata have one sample and cannot estimate dispersion. R5 gives Monte Carlo cell-number sensitivity, not biological confidence intervals; targets under 20 cells are not run. STIA lacks matched monocytes.
+
+Pathway contribution signs use the product of relative human and mouse z-scores. Positive products can indicate two relative-low scores; they do not by themselves establish activation, suppression or causal mechanism. Controlled inputs, unequal source weights and unresolved `GAS003842`/`HRA003842` naming constrain independent full-data reproduction.

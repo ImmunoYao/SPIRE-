@@ -43,7 +43,8 @@ if (length(missing_pkgs) > 0) {
 
 library(data.table)
 
-FIG6_DIR <- "E:/OneDrive/01.Academic/Papers/In Writing/C&AIA/Manuscript/8nd Nauture Communications/Figure 6"
+FIG6_DIR <- Sys.getenv("SPIRE_ANALYSIS_DIR", unset = "")
+if (!nzchar(FIG6_DIR)) stop("Set SPIRE_ANALYSIS_DIR to a writable analysis directory")
 STEP1_DIR <- file.path(FIG6_DIR, "RA-Scores", "01_step1_prepare_inputs")
 OUT_DIR <- file.path(FIG6_DIR, "RA-Scores", "02_step2_make_profiles")
 

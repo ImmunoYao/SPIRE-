@@ -1,0 +1,12 @@
+examples/work/
+*.rds
+*.RData
+*.h5
+*.h5ad
+*.fastq*
+*.bam
+*.gmt
+__pycache__/
+*.pyc
+.Rhistory
+.Rproj.user/

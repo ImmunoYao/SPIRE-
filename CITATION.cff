@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use SPIRE, cite this software release and the associated article when publication details are available."
+title: "SPIRE: Synovial Pathway Immune-subpopulation RA-resemblance Evaluation"
+type: software
+version: "1.1.0"
+url: "https://github.com/ImmunoYao/SPIRE-"
+repository-code: "https://github.com/ImmunoYao/SPIRE-"
+authors:
+  - name: "SPIRE contributors"

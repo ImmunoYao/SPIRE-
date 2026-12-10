@@ -1,0 +1,19 @@
+version: "1.1.0"
+ra:
+  seed: 20260623
+  hallmark_pathways: 50
+  pairwise_pathway_label_permutations: 1000
+  global_cell_label_permutations: 10000
+  empirical_p: "(1 + extreme_count) / (permutations + 1)"
+  pairwise_p_sidedness: two-sided
+  global_p_sidedness: one-sided
+  pairwise_bh_family: all_finite_human_mouse_pairs_within_each_model
+  baseline_normalization: each_pathway_across_all_annotated_cell_types_within_model
+  aggregation: cell_to_equal_sample_to_equal_source
+  benchmark_compartments: [Macrophage, Monocyte, DC, T cell, FLS]
+  strict_common_compartments: [Macrophage, DC, T cell, FLS]
+robustness_executed: [R0, R1, R2, R3, R5]
+ibd:
+  seed: 20260706
+  pairwise_pathway_label_permutations: 1000
+  global_cell_label_permutations: 10000

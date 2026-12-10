@@ -38,10 +38,11 @@ MIN_PATHWAYS_FOR_COR <- 10L
 #    global p is 1/10001. -log10(global p) is therefore capped at exactly
 #    4.0000; report such values as P < 1e-4, not as a point estimate.
 # 3. Two BH families are exported here (all pairs / within model). Step 5
-#    computes a THIRD family over the five matched pairs within each model,
-#    and that third family supplies the asterisks in the published dot plot.
+#    displays the within-model family calculated over all finite pairs before
+#    filtering the matched pairs; it does not perform a third adjustment.
 
-FIG6_DIR <- "E:/OneDrive/01.Academic/Papers/In Writing/C&AIA/Manuscript/8nd Nauture Communications/Figure 6"
+FIG6_DIR <- Sys.getenv("SPIRE_ANALYSIS_DIR", unset = "")
+if (!nzchar(FIG6_DIR)) stop("Set SPIRE_ANALYSIS_DIR to a writable analysis directory")
 STEP2_DIR <- file.path(FIG6_DIR, "RA-Scores", "02_step2_make_profiles")
 STEP3_DIR <- file.path(FIG6_DIR, "RA-Scores", "03_step3_correlation_matrices")
 OUT_DIR <- file.path(FIG6_DIR, "RA-Scores", "04_step4_permutation_tests")
@@ -284,5 +285,5 @@ message("  - global_null_distribution.csv")
 #   RUN_STEP5_AFTER <- FALSE
 # in the global environment before sourcing this script.
 if (!exists("RUN_STEP5_AFTER") || isTRUE(RUN_STEP5_AFTER)) {
-  source(file.path(FIG6_DIR, "RA-Scores", "05_step5_make_figures.R"))
+  source(file.path(Sys.getenv("SPIRE_CODE_DIR", unset = "SPIRE R"), "05_step5_make_figures.R"))
 }

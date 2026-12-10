@@ -1,0 +1,6 @@
+mouse_model,human_cell_type,mouse_cell_type,matched_cell_type,spearman_rho
+C&AIA,B cell,B cell,TRUE,0.722506917086282
+C&AIA,DC,DC,TRUE,0.632280853517878
+C&AIA,FLS,FLS,TRUE,0.622238249969461
+C&AIA,Macrophage,Macrophage,TRUE,0.612260610852206
+C&AIA,Monocyte,Monocyte,TRUE,0.69684951214522

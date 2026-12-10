@@ -41,18 +41,8 @@ if (length(missing_pkgs) > 0) {
 library(data.table)
 library(ggplot2)
 
-FIG6_CANDIDATE_DIRS <- c(
-  "E:/OneDrive/01.Academic/Papers/In Writing/C&AIA/Manuscript/8nd Nauture Communications/Figure 6&7",
-  "E:/OneDrive/01.Academic/Papers/In Writing/C&AIA/Manuscript/8nd Nauture Communications/Figure 6"
-)
-FIG6_DIR <- FIG6_CANDIDATE_DIRS[dir.exists(FIG6_CANDIDATE_DIRS)][1]
-if (is.na(FIG6_DIR)) {
-  stop(
-    "Cannot find Figure 6/6&7 directory. Checked:\n",
-    paste(FIG6_CANDIDATE_DIRS, collapse = "\n"),
-    call. = FALSE
-  )
-}
+FIG6_DIR <- Sys.getenv("SPIRE_ANALYSIS_DIR", unset = "")
+if (!nzchar(FIG6_DIR)) stop("Set SPIRE_ANALYSIS_DIR to a writable analysis directory")
 RA_DIR <- file.path(FIG6_DIR, "RA-Scores")
 STEP3_DIR <- file.path(RA_DIR, "03_step3_correlation_matrices")
 STEP4_DIR <- file.path(RA_DIR, "04_step4_permutation_tests")
